@@ -1,11 +1,11 @@
 # AI Fundamentals
 
-This repository contains a series of lessons designed to teach the mathematical and programming foundations of artificial intelligence from first principles.
+This repository contains a series of lessons designed to teach the mathematical and programming foundations of artificial intelligence from first principles. The MNIST data set was provided by Michael Nielsen and these lessons are loosely based on his blog here: http://neuralnetworksanddeeplearning.com/chap1.html
 
 Each lesson consists of:
 
-- 📖 **Theory** — Mathematical background and conceptual explanations.
-- 💻 **Practical** — Hands-on Python implementations built from scratch.
+- **Theory** — Mathematical background and conceptual explanations.
+- **Practical** — Hands-on Python implementations built from scratch.
 
 > **Note:** At present, this repository contains only the practical sections. The accompanying theory write-ups are currently being prepared.
 
