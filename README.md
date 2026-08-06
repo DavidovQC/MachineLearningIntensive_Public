@@ -15,14 +15,16 @@ Each lesson consists of:
 
 | Lecture       | Topic                                                           |
 | ------------- | --------------------------------------------------------------- |
-| **Lecture 1** | Introduction to Python                                          |
-| **Lecture 2** | Best-Fit Line for 2D Data                                       |
+| **Lecture 0** | Introduction to Python                                          |
+| **Lecture 1** | More on Python                                                  |
+| **Lecture 2** | Explicit Best-Fit Line for 2D Data                              |
 | **Lecture 3** | Finding the Best-Fit Slope with Gradient Descent                |
 | **Lecture 4** | Finding the Best-Fit Line with Gradient Descent                 |
 | **Lecture 5** | Building a Single-Neuron Neural Network to Detect the Digit 0   |
 | **Lecture 6** | Building a Ten-Neuron Network for Handwritten Digit Recognition |
 | **Lecture 7** | Optimizing Neural Networks with Backpropagation                 |
-| **Lecture 8** | Adding Hidden Layers                                            |
+| **Lecture 8** | Further Optimizations and Corrections with Cross-Entropy        |
+| **Lecture 9** | Adding Hidden Layers                                            |
 
 ---
 
