@@ -41,27 +41,29 @@ class DigitDetector:
 
         # the 10 values are the different biases for each digit
 
-        self.biases = np.random.randn(10)
+        # Change to 0's
+        self.biases = np.zeros(10)
 
         # self.weights = np.load("weights.npy")
         # self.biases = np.load("biases.npy")
 
-    def sigmoid(self, z):  # dont edit
+    def sigmoid(self, z):
+
         return 1.0 / (1.0 + np.exp(-z))
 
-    def predict(self, x, weights, biases):
+    def predict(self, x):
 
         # z is now a 10x1 matrix representing the probabilities of each digit.
-        z = weights @ x + biases
+        z = self.weights @ x + self.biases
         # 10 dimensional sigmoid vector thing, every value ranges from 0 to 1
 
         return (self.sigmoid(z))
 
     # Error as a function of the parameter vector
     # To be changed to cross-entropy!
-    def compute_error(self, weights, biases, x, target):
+    def compute_error(self, x, target):
 
-        a = self.predict(x, weights, biases)
+        a = self.predict(x)
         errorVector = a - target
         error = 0
 
@@ -91,7 +93,7 @@ class DigitDetector:
         self.weights -= learning_rate * gradW
         self.biases -= learning_rate * gradB
 
-        return self.compute_error(self.weights, self.biases, x, target)
+        return self.compute_error(x, target)
 
     def SGD(self, training_data, epochs, learning_rate):
 
@@ -121,8 +123,8 @@ class DigitDetector:
                 total_error
             )
 
-            np.save("weights.npy", self.weights)
-            np.save("biases.npy", self.biases)
+        np.save("weights.npy", self.weights)
+        np.save("biases.npy", self.biases)
 
 
 training_data, validation_data, test_data = \
@@ -140,8 +142,8 @@ detector = DigitDetector()
 
 detector.SGD(
     training_pairs[:10000],
-    epochs=100,
-    learning_rate=1
+    epochs=12,
+    learning_rate=3
 )
 
 
@@ -154,9 +156,8 @@ for i in range(elts_to_check):
     x = validation_data[0][i]
     label = validation_data[1][i]
 
-    p = detector.predict(x, detector.weights, detector.biases)
+    p = detector.predict(x)
 
-    # print("WE'VE GOT A ", label)
     if (np.argmax(p) == label):
 
         score += 1
