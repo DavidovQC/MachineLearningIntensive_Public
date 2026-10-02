@@ -70,6 +70,7 @@ class DigitDetector:
 
         return self.compute_error(x, target)
 
+    # Stochastic Gradient Descent
     def SGD(self, training_data, epochs, learning_rate):
 
         for epoch in range(epochs):
@@ -110,15 +111,16 @@ detector = DigitDetector()
 
 
 detector.SGD(
-    training_pairs[:100000],
-    epochs=10,
-    learning_rate=.0001
+    training_pairs[:30000],
+    epochs=15,
+    learning_rate=.001
 )
 
 
 score = 0
 elts_to_check = 10000
 
+print(len(training_pairs))
 
 for i in range(elts_to_check):
 
