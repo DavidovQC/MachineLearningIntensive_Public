@@ -11,6 +11,8 @@ class DigitDetector:
 
         # One weight matrix and one bias vector per layer
         # (scaled by sqrt(2/n_in) instead of .001 so signals don't vanish with more layers)
+        # self.weights = [np.zeros((n_out, n_in))
+        #                 for n_in, n_out in zip(sizes[:-1], sizes[1:])]
         self.weights = [np.random.randn(n_out, n_in) * np.sqrt(2 / n_in)
                         for n_in, n_out in zip(sizes[:-1], sizes[1:])]
         self.biases = [np.zeros(n_out) for n_out in sizes[1:]]
@@ -108,7 +110,7 @@ training_pairs = list(zip(
 
 
 # list of hidden layer sizes, [] = no hidden layers
-detector = DigitDetector([64, 32, 64])
+detector = DigitDetector([13, 13])
 
 
 detector.SGD(
