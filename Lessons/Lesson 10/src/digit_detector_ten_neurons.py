@@ -13,7 +13,7 @@ class DigitDetector:
         # (scaled by sqrt(2/n_in) instead of .001 so signals don't vanish with more layers)
         # self.weights = [np.zeros((n_out, n_in))
         #                 for n_in, n_out in zip(sizes[:-1], sizes[1:])]
-        self.weights = [np.random.randn(n_out, n_in) * np.sqrt(2 / n_in)
+        self.weights = [np.random.randn(n_out, n_in) * np.sqrt(2/n_in)
                         for n_in, n_out in zip(sizes[:-1], sizes[1:])]
         self.biases = [np.zeros(n_out) for n_out in sizes[1:]]
 
@@ -21,11 +21,11 @@ class DigitDetector:
         return np.maximum(0, z)
 
     def predict(self, x):
-        a = x
+        z = x
         # ReLU on the hidden layers
-        for w, b in zip(self.weights[:-1], self.biases[:-1]):
-            a = self.relu(w @ a + b)
-        z = self.weights[-1] @ a + self.biases[-1]
+        for w, b in zip(self.weights[0:], self.biases[0:]):
+            z = self.relu(w @ z + b)
+            # end up with 10x1 array/matrix
 
         # Softmax on the output layer
         exp_z = np.exp(z - np.max(z))  # subtract max for numerical stability
@@ -116,13 +116,13 @@ training_pairs = list(zip(
 
 
 # list of hidden layer sizes, [] = no hidden layers
-detector = DigitDetector([13, 13])
+detector = DigitDetector([250, 125, 64])
 
 
 detector.SGD(
     training_pairs[:30000],
     epochs=15,
-    learning_rate=.001
+    learning_rate=.005
 )
 
 
